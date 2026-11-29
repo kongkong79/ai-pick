@@ -25,14 +25,14 @@ To provide AI-driven sports betting analysis to users, with a clear distinction 
 ### B. Admin-Only VIP Access
 
 - **Trigger:** Clicking the circular "dml" logo 5 consecutive times on the homepage.
-- **Password:** `MGB_ADMIN_2024`
+- **Password:** [REMOVED - managed via server settings]
 - **Action:** Upon successful password entry, the administrator is automatically redirected to the VIP page (`vip.html`) with full access granted for that session. This is an admin-only shortcut for content verification.
 
 ### C. VIP Page (`vip.html`)
 
 - **Standard User Access:** Users navigate here from the homepage. They are presented with a login form to enter their access key.
 - **Authentication:**
-    - **(Future) Gumroad Integration:** The system will validate the entered key against a list of valid license keys stored in `licenses.txt`. The temporary `7777` key will be completely removed.
+    - **(Future) Gumroad Integration:** The system will validate the entered key against a list of valid license keys stored in `licenses.txt`. The temporary access key [REMOVED - managed via server settings] will be completely removed.
 - **Content:** Upon successful authentication, the user can view **ALL** match data from the spreadsheet, without any filtering. The data is presented in a sortable table format (sort by Hit Rate, ROI).
 
 ### D. Data Management (Admin)
