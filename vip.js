@@ -110,8 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const passwordInput = document.getElementById('password');
         const errorMessage = document.getElementById('error-message');
         
-        // The password remains '7777' for now
-        if (passwordInput.value === '7777') {
+        // The password remains '3148' for now
+        if (passwordInput.value === '3148') {
             sessionStorage.setItem('isVip', 'true');
             showVipContent();
         } else {
