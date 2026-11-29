@@ -110,8 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const passwordInput = document.getElementById('password');
         const errorMessage = document.getElementById('error-message');
         
-        // The password remains '3148' for now
-        if (passwordInput.value === '3148') {
+        // [REMOVED - VIP access key was hardcoded here; managed via server settings]
+        if (false) { // VIP login disabled - hardcoded key removed; implement server-side validation
             sessionStorage.setItem('isVip', 'true');
             showVipContent();
         } else {
