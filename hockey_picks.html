@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI365PICK - 하키 픽 2026-11-30</title>
+<style>
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Segoe UI','Noto Sans KR',Arial,sans-serif; background:#f1f5f9; color:#1e293b; }
+[data-theme='dark'] body { background:#0f172a; color:#f1f5f9; }
+.header { background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%); color:white; padding:32px 20px; text-align:center; }
+.header h1 { font-size:1.8rem; margin-bottom:6px; }
+.header .sub { opacity:0.7; font-size:0.88rem; }
+.summary { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:16px; }
+.s-badge { background:white; border-radius:20px; padding:6px 14px; font-size:0.82rem; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+.notice-wrap { max-width:860px; margin:0 auto; padding:0 16px 12px; }
+.notice-box { background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:10px 16px; font-size:0.8rem; color:#9a3412; text-align:center; }
+.cards { max-width:860px; margin:0 auto; padding:0 16px 60px; }
+.pick-card { background:white; border:1px solid #e2e8f0; border-left:5px solid var(--accent); border-radius:18px; padding:20px; margin-bottom:18px; box-shadow:0 8px 24px rgba(15,23,42,0.07); transition:transform .2s,box-shadow .2s; }
+.pick-card:hover { transform:translateY(-2px); box-shadow:0 14px 34px rgba(15,23,42,0.12); }
+.recommended-card { background:linear-gradient(145deg,#fff 0%,#f8fbff 100%); }
+.pass-card { background:#f8fafc; border-color:#dbe3ed; opacity:.92; }
+.card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.grade-badge { padding:5px 13px; border-radius:20px; font-size:0.8rem; font-weight:700; color:#fff; }
+.card-meta { font-size:0.78rem; color:#64748b; }
+.teams { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.team { font-size:1.15rem; font-weight:700; flex:1; }
+.team.away { text-align:right; }
+.vs { color:#94a3b8; font-size:0.82rem; }
+.pick-badge { display:inline-flex; align-items:center; gap:6px; color:#fff; border-radius:20px; padding:5px 14px; font-size:0.84rem; font-weight:700; margin-bottom:14px; }
+.decision-box { display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px 14px;margin:0 0 14px; }
+.pick-box { background:color-mix(in srgb,var(--accent) 10%,white);border:1px solid color-mix(in srgb,var(--accent) 30%,white); }
+.pass-box { background:#eef2f7;border:1px solid #d7e0ea;color:#64748b; }
+.decision-icon { width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.08);font-size:1rem;flex:none; }
+.decision-title { font-size:.9rem;font-weight:900;letter-spacing:-.2px; }
+.decision-desc { margin-top:3px;font-size:.74rem;color:#64748b;line-height:1.45; }
+.sections-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media(max-width:560px){ .sections-grid{ grid-template-columns:1fr; } }
+.section { background:#f8fafc; border-radius:10px; padding:12px; }
+.model-section { background:linear-gradient(145deg,#eff6ff,#f8fafc);border:1px solid #bfdbfe; }
+.model-foot { margin-top:8px;color:#64748b;font-size:.7rem;text-align:center;line-height:1.5; }
+.home-color { color:#2563eb; }.away-color { color:#ef4444; }
+.section-title { font-size:0.76rem; font-weight:700; color:#475569; margin-bottom:9px; }
+.prob-row { display:flex; gap:7px; }
+.prob-cell { flex:1; background:white; border-radius:8px; padding:8px 4px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.06); border:1px solid #e2e8f0; }
+.prob-label { font-size:0.68rem; color:#94a3b8; margin-bottom:3px; }
+.prob-val { font-size:1.02rem; font-weight:700; }
+.sub-info { font-size:0.74rem; color:#64748b; margin-top:7px; line-height:1.7; }
+.over-list { display:flex; flex-direction:column; gap:5px; }
+.over-row { display:flex; justify-content:space-between; background:white; border-radius:6px; padding:6px 10px; font-size:0.79rem; border:1px solid #e2e8f0; }
+.over-label { color:#64748b; }
+.over-val { font-weight:700; }
+.market-pick { display:inline-block;margin-left:5px;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-size:.68rem; }
+.sim-grid { display:flex; gap:6px; flex-wrap:wrap; }
+.sim-cell { flex:1; min-width:55px; background:white; border-radius:8px; padding:8px 4px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.06); border:1px solid #e2e8f0; }
+.sim-label { font-size:0.67rem; color:#94a3b8; margin-bottom:3px; }
+.sim-val { font-size:0.98rem; font-weight:700; }
+.sim-val.green { color:#10b981; }
+.sim-val.blue  { color:#2563eb; }
+.no-data { font-size:0.79rem; color:#94a3b8; text-align:center; padding:10px 0; }
+.vip-lock-wrap { position:relative; overflow:hidden; border-radius:10px; }
+.sim-blurred { filter:blur(6px); user-select:none; pointer-events:none; }
+.vip-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(15,23,42,0.55); border-radius:10px; }
+.vip-lock-box { text-align:center; color:#fff; padding:10px; }
+.lock-icon { font-size:1.5rem; margin-bottom:4px; }
+.lock-title { font-size:0.9rem; font-weight:700; margin-bottom:3px; }
+.lock-desc { font-size:0.73rem; opacity:0.85; margin-bottom:10px; line-height:1.5; }
+.lock-btn { display:inline-block; background:#f59e0b; color:#1e293b; border-radius:20px; padding:6px 16px; font-size:0.8rem; font-weight:800; text-decoration:none; }
+.nav-tabs { display:flex; gap:8px; justify-content:center; padding:16px 16px 0; flex-wrap:wrap; }
+.nav-tab { padding:8px 20px; border-radius:20px; font-size:0.85rem; font-weight:700; text-decoration:none; background:white; color:#64748b; box-shadow:0 2px 8px rgba(0,0,0,0.08); transition:.2s; }
+.nav-tab.active { background:#2563eb; color:white; }
+.nav-tab:hover { transform:translateY(-1px); }
+footer { background:#0f172a; color:#64748b; text-align:center; padding:24px; font-size:0.78rem; }
+@media(max-width:560px){ .pick-card{padding:15px;border-radius:15px}.teams{gap:7px}.team{font-size:1rem}.card-meta{font-size:.7rem}.decision-desc{font-size:.7rem} }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px;">
+    <a href="index.html" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;">⚽ 축구</a><span style="color:rgba(255,255,255,0.3);">|</span><a href="baseball_picks.html" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;">⚾ 야구</a><span style="color:rgba(255,255,255,0.3);">|</span><a href="basketball_picks.html" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;">🏀 농구</a><span style="color:rgba(255,255,255,0.3);">|</span><span style="color:white;font-size:0.85rem;font-weight:700;">🏒 하키</span>
+  </div>
+  <h1>🏒 AI 하키 픽</h1>
+  <div class="sub">2026-11-30 KST 기준 &nbsp;|&nbsp; 총 6경기 (NHL) &nbsp;|&nbsp; 2026-11-30 14:04:18 KST</div>
+</div>
+
+<div class="summary"><div class="s-badge">✅ MEDIUM: 2경기</div><div class="s-badge">⏭ PASS: 4경기</div></div>
+
+<div class="notice-wrap">
+  <div class="notice-box">⚠️ 본 자료는 통계 기반 참고 정보이며, 실제 결과를 보장하지 않습니다.</div>
+</div>
+<div class="notice-wrap">
+  <div class="notice-box" style="background:#eff6ff;border-color:#bfdbfe;color:#1e40af;">🎯 vitibet 단독 분석입니다 (forebet 미포함). 검증된 최상위 리그(NHL)만 추렸어요. INDEX 기준은 백필 측정값: 하키 |INDEX|≥3.5 (약 67%).</div>
+</div>
+
+<div class="cards">
+
+  <div class="pick-card recommended-card" style="--accent:#2563eb;">
+    <div class="card-top">
+      <div class="grade-badge" style="background:#2563eb;">✅ MEDIUM</div>
+      <div class="card-meta">09:00 &nbsp;|&nbsp; NHL</div>
+    </div>
+    <div class="teams">
+      <span class="team">New York Rangers</span>
+      <span class="vs">vs</span>
+      <span class="team away">Carolina Hurricanes</span>
+    </div>
+    <div class="decision-box pick-box" style="--accent:#2563eb">
+          <div class="decision-icon">📌</div><div><div class="decision-title">AI 추천픽 · Carolina Hurricanes</div>
+          <div class="decision-desc">신뢰도 MEDIUM · 최종확률 68% · Vitibet INDEX -3.73, 백필 적중률 약 67% (하키 |INDEX|≥3.5)</div></div></div>
+    <div class="sections-grid">
+      <div class="section">
+        <div class="section-title">🎯 Vitibet 예측</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">13%</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">19%</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">68%</div></div>
+        </div>
+        <div class="sub-info">INDEX: <b>-3.7</b> &nbsp;|&nbsp; 팁: <b>원정승</b> &nbsp;|&nbsp; 예상스코어: <b>2:4</b> &nbsp;|&nbsp; 예상 총골: <b>6골</b></div>
+      </div>
+      <div class="section">
+        <div class="section-title">💰 배당률</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+        </div>
+        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pick-card recommended-card" style="--accent:#2563eb;">
+    <div class="card-top">
+      <div class="grade-badge" style="background:#2563eb;">✅ MEDIUM</div>
+      <div class="card-meta">11:30 &nbsp;|&nbsp; NHL</div>
+    </div>
+    <div class="teams">
+      <span class="team">Utah Mammoth</span>
+      <span class="vs">vs</span>
+      <span class="team away">Montreal Canadiens</span>
+    </div>
+    <div class="decision-box pick-box" style="--accent:#2563eb">
+          <div class="decision-icon">📌</div><div><div class="decision-title">AI 추천픽 · Utah Mammoth</div>
+          <div class="decision-desc">신뢰도 MEDIUM · 최종확률 69% · Vitibet INDEX 3.84, 백필 적중률 약 67% (하키 |INDEX|≥3.5)</div></div></div>
+    <div class="sections-grid">
+      <div class="section">
+        <div class="section-title">🎯 Vitibet 예측</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">69%</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">18%</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">13%</div></div>
+        </div>
+        <div class="sub-info">INDEX: <b>3.8</b> &nbsp;|&nbsp; 팁: <b>홈승</b> &nbsp;|&nbsp; 예상스코어: <b>4:2</b> &nbsp;|&nbsp; 예상 총골: <b>6골</b></div>
+      </div>
+      <div class="section">
+        <div class="section-title">💰 배당률</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+        </div>
+        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pick-card pass-card" style="--accent:#64748b;">
+    <div class="card-top">
+      <div class="grade-badge" style="background:#64748b;">⏭ PASS</div>
+      <div class="card-meta">03:00 &nbsp;|&nbsp; NHL</div>
+    </div>
+    <div class="teams">
+      <span class="team">Nashville Predators</span>
+      <span class="vs">vs</span>
+      <span class="team away">Ottawa Senators</span>
+    </div>
+    <div class="decision-box pass-box">
+          <div class="decision-icon">⏭</div><div><div class="decision-title">추천 없음 · PASS</div>
+          <div class="decision-desc">Vitibet INDEX -0.04, 하키 강신호 기준(3.5) 미달 — 추천 없음</div></div></div>
+    <div class="sections-grid">
+      <div class="section">
+        <div class="section-title">🎯 Vitibet 예측</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">39%</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">22%</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">39%</div></div>
+        </div>
+        <div class="sub-info">INDEX: <b>-0.0</b> &nbsp;|&nbsp; 팁: <b>원정승</b> &nbsp;|&nbsp; 예상스코어: <b>3:3</b> &nbsp;|&nbsp; 예상 총골: <b>6골</b></div>
+      </div>
+      <div class="section">
+        <div class="section-title">💰 배당률</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+        </div>
+        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pick-card pass-card" style="--accent:#64748b;">
+    <div class="card-top">
+      <div class="grade-badge" style="background:#64748b;">⏭ PASS</div>
+      <div class="card-meta">09:00 &nbsp;|&nbsp; NHL</div>
+    </div>
+    <div class="teams">
+      <span class="team">Pittsburgh Penguins</span>
+      <span class="vs">vs</span>
+      <span class="team away">Columbus Blue Jackets</span>
+    </div>
+    <div class="decision-box pass-box">
+          <div class="decision-icon">⏭</div><div><div class="decision-title">추천 없음 · PASS</div>
+          <div class="decision-desc">Vitibet INDEX 2.08, 하키 강신호 기준(3.5) 미달 — 추천 없음</div></div></div>
+    <div class="sections-grid">
+      <div class="section">
+        <div class="section-title">🎯 Vitibet 예측</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">57%</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">21%</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">22%</div></div>
+        </div>
+        <div class="sub-info">INDEX: <b>2.1</b> &nbsp;|&nbsp; 팁: <b>홈승</b> &nbsp;|&nbsp; 예상스코어: <b>4:3</b> &nbsp;|&nbsp; 예상 총골: <b>7골</b></div>
+      </div>
+      <div class="section">
+        <div class="section-title">💰 배당률</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+        </div>
+        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pick-card pass-card" style="--accent:#64748b;">
+    <div class="card-top">
+      <div class="grade-badge" style="background:#64748b;">⏭ PASS</div>
+      <div class="card-meta">09:30 &nbsp;|&nbsp; NHL</div>
+    </div>
+    <div class="teams">
+      <span class="team">Toronto Maple Leafs</span>
+      <span class="vs">vs</span>
+      <span class="team away">Philadelphia Flyers</span>
+    </div>
+    <div class="decision-box pass-box">
+          <div class="decision-icon">⏭</div><div><div class="decision-title">추천 없음 · PASS</div>
+          <div class="decision-desc">Vitibet INDEX 2.73, 하키 강신호 기준(3.5) 미달 — 추천 없음</div></div></div>
+    <div class="sections-grid">
+      <div class="section">
+        <div class="section-title">🎯 Vitibet 예측</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">62%</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">20%</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">18%</div></div>
+        </div>
+        <div class="sub-info">INDEX: <b>2.7</b> &nbsp;|&nbsp; 팁: <b>홈승</b> &nbsp;|&nbsp; 예상스코어: <b>4:2</b> &nbsp;|&nbsp; 예상 총골: <b>6골</b></div>
+      </div>
+      <div class="section">
+        <div class="section-title">💰 배당률</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+        </div>
+        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pick-card pass-card" style="--accent:#64748b;">
+    <div class="card-top">
+      <div class="grade-badge" style="background:#64748b;">⏭ PASS</div>
+      <div class="card-meta">09:30 &nbsp;|&nbsp; NHL</div>
+    </div>
+    <div class="teams">
+      <span class="team">Winnipeg Jets</span>
+      <span class="vs">vs</span>
+      <span class="team away">Chicago Blackhawks</span>
+    </div>
+    <div class="decision-box pass-box">
+          <div class="decision-icon">⏭</div><div><div class="decision-title">추천 없음 · PASS</div>
+          <div class="decision-desc">Vitibet INDEX 2.92, 하키 강신호 기준(3.5) 미달 — 추천 없음</div></div></div>
+    <div class="sections-grid">
+      <div class="section">
+        <div class="section-title">🎯 Vitibet 예측</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">63%</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">20%</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">17%</div></div>
+        </div>
+        <div class="sub-info">INDEX: <b>2.9</b> &nbsp;|&nbsp; 팁: <b>홈승</b> &nbsp;|&nbsp; 예상스코어: <b>4:2</b> &nbsp;|&nbsp; 예상 총골: <b>6골</b></div>
+      </div>
+      <div class="section">
+        <div class="section-title">💰 배당률</div>
+        <div class="prob-row">
+          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
+        </div>
+        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Vitibet 데이터 기반 AI 통계 분석 &nbsp;|&nbsp; 2026-11-30 14:04:18 KST</footer>
+<script>
+(function() {
+    if (localStorage.getItem('isVipUser') !== 'true') return;
+    document.querySelectorAll('.sim-blurred').forEach(el => {
+        el.style.filter = 'none';
+        el.style.userSelect = 'auto';
+        el.style.pointerEvents = 'auto';
+    });
+    document.querySelectorAll('.vip-overlay').forEach(el => el.remove());
+    document.querySelectorAll('.vip-lock-wrap').forEach(el => {
+        el.style.position = 'static';
+        el.style.overflow = 'visible';
+    });
+})();
+const setTheme = t => {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('theme', t);
+    const btn = document.getElementById('theme-toggle');
+    if (btn) btn.innerText = t==='dark'?'🌙':'☀️';
+};
+const themeBtn = document.getElementById('theme-toggle');
+if (themeBtn) themeBtn.onclick = () =>
+    setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+document.addEventListener('DOMContentLoaded', () =>
+    setTheme(localStorage.getItem('theme')||'light'));
+</script>
+</body>
+</html>
