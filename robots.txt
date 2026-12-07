@@ -1,0 +1,13 @@
+# ai365pick.com robots.txt
+# 공개 콘텐츠(메인, 날짜 아카이브, 경기 분석, 종목 허브, 가이드, 결과 검증, VIP 안내)는 전체 허용.
+# VIP 회원 전용·로그인·결제 경로는 크롤링 차단 (광고 코드도 넣지 않음).
+
+User-agent: *
+Allow: /
+Disallow: /vip/login/
+Disallow: /vip/member/
+Disallow: /login/
+Disallow: /checkout/
+Disallow: /admin/
+
+Sitemap: https://ai365pick.com/sitemap.xml

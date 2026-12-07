@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 · 분석 방법 | AI365PICK</title>
+<meta name="description" content="AI365PICK은 축구·농구·야구·하키 경기 데이터를 분석해 통계 기반 예측 정보를 제공하는 스포츠 분석 서비스입니다. 분석 방법과 적중률 검증 방식을 공개합니다.">
+<style>
+:root{--primary:#1E40AF;--accent:#D97706;--bg:#F8FAFC;--card:#fff;--text:#0F172A;--muted:#334155;--border:#CBD5E1}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--primary)}
+header.site{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 0 4px;font-weight:800;font-size:22px;color:var(--primary);text-decoration:none}
+.brand svg{flex:none}
+nav.main{display:flex;flex-wrap:wrap;gap:4px;padding:6px 0 10px}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600}
+nav.main a:hover,nav.main a:focus{background:#EFF6FF;color:var(--primary)}
+nav.main a.vip{color:#92400E}
+main{padding:32px 0 56px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px}
+.lead{color:var(--muted);font-size:17px;margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;margin:0 0 20px}
+.card h2{font-size:21px;margin:0 0 12px;color:var(--primary)}
+.card h3{font-size:17px;margin:20px 0 8px}
+.card p,.card li{color:var(--muted)}
+.card ul{padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left}
+th{background:#EFF6FF;color:var(--text)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{background:#FFFBEB;border:1px solid #F59E0B;border-radius:10px;padding:14px 16px;color:#78350F}
+footer.site{background:#0F172A;color:#E2E8F0;padding:32px 0}
+footer.site nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+footer.site a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:#BFDBFE;text-decoration:none;border-radius:8px}
+footer.site a:hover,footer.site a:focus{text-decoration:underline}
+footer.site p{color:#CBD5E1;font-size:14px;margin:4px 0}
+@media(max-width:640px){h1{font-size:25px}.card{padding:20px}table{font-size:14px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+      AI365PICK
+    </a>
+    <nav class="main" aria-label="주 메뉴">
+      <a href="/">홈</a>
+      <a href="/">축구</a>
+      <a href="/basketball_picks.html">농구</a>
+      <a href="/baseball_picks.html">야구</a>
+      <a href="/hockey_picks.html">하키</a>
+      <a href="/results/">결과검증</a>
+      <a href="/vip.html" class="vip">VIP</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>AI365PICK 소개</h1>
+  <p class="lead">경기 데이터를 통계로 분석하고, 그 결과를 숨기지 않고 검증해 공개하는 스포츠 분석 서비스입니다.</p>
+
+  <section class="card">
+    <h2>서비스 목적</h2>
+    <p>AI365PICK은 축구·농구·야구·하키 경기를 대상으로, 데이터 기반 확률 분석 정보를 매일 제공합니다. 감이나 소문이 아니라 측정 가능한 지표로 경기를 바라보고, 예측이 맞았는지 틀렸는지를 다음 날 결과로 확인해 누적 기록으로 공개하는 것이 이 서비스의 핵심입니다.</p>
+    <p>본 서비스가 제공하는 정보는 통계 기반 참고 자료입니다. 실제 경기 결과를 보장하지 않으며, 베팅을 권유하는 서비스가 아닙니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>분석 방법</h2>
+    <p>분석의 중심 지표는 경기별 전력 차이를 수치화한 <strong>INDEX</strong>입니다. 데이터 출처인 <a href="https://vitibet.com" rel="noopener">vitibet.com</a>의 경기 데이터를 바탕으로, 종목별로 과거 경기 결과와 대조해 검증된 신호 강도 기준을 적용합니다.</p>
+    <ul>
+      <li><strong>종목별 기준 적용:</strong> 축구·농구·야구·하키는 경기 특성이 달라, 종목마다 과거 데이터로 검증한 별도의 신호 강도 기준을 사용합니다. 기준에 미치지 못하는 경기는 픽으로 게시하지 않습니다.</li>
+      <li><strong>리그 필터:</strong> 데이터 신뢰도가 검증된 주요 리그만 분석 대상으로 삼습니다. 농구는 NBA, 하키는 NHL처럼 검증된 최상위 리그를 중심으로 다룹니다.</li>
+      <li><strong>등급 구분:</strong> 신호 강도에 따라 MEDIUM과 HIGH(★★★) 등급으로 나눕니다. HIGH 등급 픽은 VIP 회원에게만 공개하고, 공개 페이지에는 MEDIUM 이하 등급만 게시합니다.</li>
+      <li><strong>확률 병기:</strong> 각 픽에는 모델 확률과 배당률을 함께 표시해, 예측의 근거와 시장의 평가를 비교할 수 있게 합니다.</li>
+    </ul>
+    <p>기준은 고정된 것이 아닙니다. 매일의 검증 결과를 구간별로 추적해, 특정 구간의 적중률이 기준 아래로 떨어지면 기준을 조정하는 방식으로 모델을 관리합니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>결과 검증 방식과 누적 기록</h2>
+    <p>게시한 픽은 경기 다음 날 실제 결과와 대조해 적중 여부를 확인합니다. 연기·취소된 경기는 집계에서 제외합니다. 아래 기록은 2026년 11월 29일부터 12월 6일까지 게시된 픽을 2026년 12월 7일 기준으로 검증한 누적 결과입니다.</p>
+    <table>
+      <caption class="lead" style="text-align:left;font-size:15px">종목별 누적 적중 기록 (2026-11-29 ~ 2026-12-06 게시분)</caption>
+      <thead>
+        <tr><th scope="col">구분</th><th scope="col" class="num">적중 / 전체</th><th scope="col" class="num">적중률</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>전체</td><td class="num">82 / 108</td><td class="num">75.9%</td></tr>
+        <tr><td>축구</td><td class="num">53 / 64</td><td class="num">82.8%</td></tr>
+        <tr><td>농구</td><td class="num">21 / 35</td><td class="num">60.0%</td></tr>
+        <tr><td>하키</td><td class="num">8 / 9</td><td class="num">88.9%</td></tr>
+        <tr><td>HIGH 등급 (VIP)</td><td class="num">19 / 23</td><td class="num">82.6%</td></tr>
+      </tbody>
+    </table>
+    <p>적중률은 과거 기록이며 미래 결과를 보장하지 않습니다. 표본이 쌓일수록 수치는 변동할 수 있고, 종목별 표본 수 차이도 함께 고려해 보시기 바랍니다. 일자별 검증 내역은 <a href="/results/">결과검증 페이지</a>에서 확인할 수 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>VIP 안내</h2>
+    <p>HIGH 등급 픽은 VIP 회원 전용으로 제공됩니다. VIP 이용료는 월 11,000원이며, 해외 결제는 Gumroad를 통한 월 USD 9.99 결제를 준비 중입니다. 자세한 가입·해지·환불 조건은 <a href="/terms/">이용약관</a>을 확인해 주세요.</p>
+  </section>
+
+  <section class="card">
+    <h2>운영자 정보</h2>
+    <p>운영자: AI365PICK<br>
+    문의: <a href="/contact/">문의 페이지</a> 또는 mgb79@gmail.com</p>
+    <p class="note">본 서비스의 분석 정보는 만 19세 이상을 대상으로 합니다. 예측 정보의 이용에 따른 판단과 책임은 이용자 본인에게 있습니다. 자세한 내용은 <a href="/responsible/">책임 있는 이용 안내</a>를 확인해 주세요.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="정책 및 안내">
+      <a href="/about/">소개</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/responsible/">책임 있는 이용 안내</a>
+      <a href="/contact/">문의</a>
+    </nav>
+    <p>AI365PICK의 분석 정보는 통계 기반 참고 자료이며 실제 결과를 보장하지 않습니다. 만 19세 이상 이용을 권장합니다.</p>
+    <p>© 2026 AI365PICK. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
