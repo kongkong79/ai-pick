@@ -3,268 +3,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AI365PICK - 하키 픽 2026-12-07</title>
+<title>AI365PICK - 하키 분석 픽 | 2026-12-07</title>
+<meta name="description" content="AI365PICK 하키(NHL) 분석 픽. 검증된 신호 기준과 분석 근거를 공개합니다.">
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:'Segoe UI','Noto Sans KR',Arial,sans-serif; background:#f1f5f9; color:#1e293b; }
-[data-theme='dark'] body { background:#0f172a; color:#f1f5f9; }
-.header { background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%); color:white; padding:32px 20px; text-align:center; }
-.header h1 { font-size:1.8rem; margin-bottom:6px; }
-.header .sub { opacity:0.7; font-size:0.88rem; }
-.summary { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:16px; }
-.s-badge { background:white; border-radius:20px; padding:6px 14px; font-size:0.82rem; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
-.notice-wrap { max-width:860px; margin:0 auto; padding:0 16px 12px; }
-.notice-box { background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:10px 16px; font-size:0.8rem; color:#9a3412; text-align:center; }
-.cards { max-width:860px; margin:0 auto; padding:0 16px 60px; }
-.pick-card { background:white; border:1px solid #e2e8f0; border-left:5px solid var(--accent); border-radius:18px; padding:20px; margin-bottom:18px; box-shadow:0 8px 24px rgba(15,23,42,0.07); transition:transform .2s,box-shadow .2s; }
-.pick-card:hover { transform:translateY(-2px); box-shadow:0 14px 34px rgba(15,23,42,0.12); }
-.recommended-card { background:linear-gradient(145deg,#fff 0%,#f8fbff 100%); }
-.pass-card { background:#f8fafc; border-color:#dbe3ed; opacity:.92; }
-.card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-.grade-badge { padding:5px 13px; border-radius:20px; font-size:0.8rem; font-weight:700; color:#fff; }
-.card-meta { font-size:0.78rem; color:#64748b; }
-.teams { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
-.team { font-size:1.15rem; font-weight:700; flex:1; }
-.team.away { text-align:right; }
-.vs { color:#94a3b8; font-size:0.82rem; }
-.pick-badge { display:inline-flex; align-items:center; gap:6px; color:#fff; border-radius:20px; padding:5px 14px; font-size:0.84rem; font-weight:700; margin-bottom:14px; }
-.decision-box { display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px 14px;margin:0 0 14px; }
-.pick-box { background:color-mix(in srgb,var(--accent) 10%,white);border:1px solid color-mix(in srgb,var(--accent) 30%,white); }
-.pass-box { background:#eef2f7;border:1px solid #d7e0ea;color:#64748b; }
-.decision-icon { width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.08);font-size:1rem;flex:none; }
-.decision-title { font-size:.9rem;font-weight:900;letter-spacing:-.2px; }
-.decision-desc { margin-top:3px;font-size:.74rem;color:#64748b;line-height:1.45; }
-.sections-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-@media(max-width:560px){ .sections-grid{ grid-template-columns:1fr; } }
-.section { background:#f8fafc; border-radius:10px; padding:12px; }
-.model-section { background:linear-gradient(145deg,#eff6ff,#f8fafc);border:1px solid #bfdbfe; }
-.model-foot { margin-top:8px;color:#64748b;font-size:.7rem;text-align:center;line-height:1.5; }
-.home-color { color:#2563eb; }.away-color { color:#ef4444; }
-.section-title { font-size:0.76rem; font-weight:700; color:#475569; margin-bottom:9px; }
-.prob-row { display:flex; gap:7px; }
-.prob-cell { flex:1; background:white; border-radius:8px; padding:8px 4px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.06); border:1px solid #e2e8f0; }
-.prob-label { font-size:0.68rem; color:#94a3b8; margin-bottom:3px; }
-.prob-val { font-size:1.02rem; font-weight:700; }
-.sub-info { font-size:0.74rem; color:#64748b; margin-top:7px; line-height:1.7; }
-.over-list { display:flex; flex-direction:column; gap:5px; }
-.over-row { display:flex; justify-content:space-between; background:white; border-radius:6px; padding:6px 10px; font-size:0.79rem; border:1px solid #e2e8f0; }
-.over-label { color:#64748b; }
-.over-val { font-weight:700; }
-.market-pick { display:inline-block;margin-left:5px;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-size:.68rem; }
-.sim-grid { display:flex; gap:6px; flex-wrap:wrap; }
-.sim-cell { flex:1; min-width:55px; background:white; border-radius:8px; padding:8px 4px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.06); border:1px solid #e2e8f0; }
-.sim-label { font-size:0.67rem; color:#94a3b8; margin-bottom:3px; }
-.sim-val { font-size:0.98rem; font-weight:700; }
-.sim-val.green { color:#10b981; }
-.sim-val.blue  { color:#2563eb; }
-.no-data { font-size:0.79rem; color:#94a3b8; text-align:center; padding:10px 0; }
-.vip-lock-wrap { position:relative; overflow:hidden; border-radius:10px; }
-.sim-blurred { filter:blur(6px); user-select:none; pointer-events:none; }
-.vip-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(15,23,42,0.55); border-radius:10px; }
-.vip-lock-box { text-align:center; color:#fff; padding:10px; }
-.lock-icon { font-size:1.5rem; margin-bottom:4px; }
-.lock-title { font-size:0.9rem; font-weight:700; margin-bottom:3px; }
-.lock-desc { font-size:0.73rem; opacity:0.85; margin-bottom:10px; line-height:1.5; }
-.lock-btn { display:inline-block; background:#f59e0b; color:#1e293b; border-radius:20px; padding:6px 16px; font-size:0.8rem; font-weight:800; text-decoration:none; }
-.nav-tabs { display:flex; gap:8px; justify-content:center; padding:16px 16px 0; flex-wrap:wrap; }
-.nav-tab { padding:8px 20px; border-radius:20px; font-size:0.85rem; font-weight:700; text-decoration:none; background:white; color:#64748b; box-shadow:0 2px 8px rgba(0,0,0,0.08); transition:.2s; }
-.nav-tab.active { background:#2563eb; color:white; }
-.nav-tab:hover { transform:translateY(-1px); }
-footer { background:#0f172a; color:#64748b; text-align:center; padding:24px; font-size:0.78rem; }
-@media(max-width:560px){ .pick-card{padding:15px;border-radius:15px}.teams{gap:7px}.team{font-size:1rem}.card-meta{font-size:.7rem}.decision-desc{font-size:.7rem} }</style>
+
+:root{--primary:#1E40AF;--primary-soft:#DBEAFE;--accent:#D97706;--bg:#F8FAFC;--card:#fff;
+--ink:#0F2A5C;--muted:#475569;--border:#E2E8F0;--radius:16px;
+--shadow:0 1px 2px rgba(15,42,92,.05),0 8px 24px rgba(15,42,92,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+margin:0;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:var(--primary)}
+.container{max-width:920px;margin:0 auto;padding:0 16px}
+.ic{flex:none;vertical-align:-3px}
+/* ── sticky header ── */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);
+backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 2px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--primary),#2563EB);
+color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem}
+.logo-name{font-weight:900;font-size:1.12rem;letter-spacing:-.5px}
+.logo-name em{font-style:normal;color:var(--accent)}
+.updated{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.74rem;white-space:nowrap}
+/* ── pill nav: one row, horizontal scroll on mobile ── */
+.nav-scroll{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 2px 12px;margin:0 -2px}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-pill{flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;
+min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--border);
+background:#fff;color:var(--muted);font-size:.9rem;font-weight:700;text-decoration:none;
+transition:background .18s,color .18s,border-color .18s,transform .18s}
+.nav-pill:hover{border-color:#BFDBFE;color:var(--primary);transform:translateY(-1px)}
+.nav-pill.active{background:var(--primary);border-color:var(--primary);color:#fff;
+box-shadow:0 6px 16px rgba(30,64,175,.28)}
+.nav-pill.vip{color:#B45309;border-color:#FDE68A;background:#FFFBEB}
+.nav-pill.vip.active{background:var(--accent);border-color:var(--accent);color:#fff;
+box-shadow:0 6px 16px rgba(217,119,6,.3)}
+.nav-pill:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+/* ── hero / KPI ── */
+.hero{padding:26px 0 6px;text-align:center}
+.hero h1{font-size:1.6rem;margin:0 0 6px;letter-spacing:-.5px}
+.hero p{color:var(--muted);font-size:.9rem;margin:0}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:14px 10px;text-align:center;box-shadow:var(--shadow)}
+.kpi .kpi-val{font-size:1.28rem;font-weight:900;color:var(--primary);letter-spacing:-.5px}
+.kpi .kpi-val.amber{color:var(--accent)}
+.kpi .kpi-label{font-size:.72rem;color:var(--muted);margin-top:2px}
+@media(max-width:560px){.kpi-strip{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:1.35rem}}
+.summary{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px 16px 4px}
+.s-badge{background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 14px;
+font-size:.82rem;font-weight:700;box-shadow:var(--shadow)}
+.notice-wrap{max-width:920px;margin:0 auto;padding:10px 16px 2px}
+.notice-box{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px 16px;
+font-size:.8rem;color:#92400E;text-align:center}
+.intro-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:20px;box-shadow:var(--shadow);margin:14px 0 18px}
+.intro-box h2{font-size:.98rem;color:var(--primary);margin:0 0 8px}
+.intro-box p{font-size:.87rem;color:var(--muted);line-height:1.8;margin:0}
+/* ── pick cards ── */
+.cards{max-width:920px;margin:0 auto;padding:6px 16px 56px}
+.cards>h2{font-size:1rem;color:var(--muted);margin:8px 0 14px;font-weight:700}
+.pick-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:20px;margin-bottom:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+transition:transform .2s,box-shadow .2s}
+.pick-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent,#2563EB)}
+.pick-card:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(15,42,92,.06),0 16px 36px rgba(15,42,92,.1)}
+.pass-card{background:#F8FAFC;opacity:.94}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.grade-badge{padding:5px 13px;border-radius:999px;font-size:.78rem;font-weight:800;color:#fff}
+.card-meta{font-size:.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.teams{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.team{font-size:1.16rem;font-weight:800;flex:1;letter-spacing:-.3px}
+.team.away{text-align:right}
+.vs{color:#94A3B8;font-size:.8rem;font-weight:700}
+.prob-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:#E2E8F0;margin:10px 0 4px}
+.prob-bar span{display:block;height:100%}
+.prob-bar .pb-home{background:#2563EB}.prob-bar .pb-draw{background:#CBD5E1}.prob-bar .pb-away{background:#F59E0B}
+.prob-bar-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:12px}
+.pick-badge{display:inline-flex;align-items:center;gap:6px;color:#fff;border-radius:999px;
+padding:5px 14px;font-size:.84rem;font-weight:700;margin-bottom:10px}
+.decision-box{display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.pick-box{background:#EFF6FF;border:1px solid #BFDBFE}
+.pass-box{background:#F1F5F9;border:1px solid var(--border);color:var(--muted)}
+.decision-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;
+background:#fff;color:var(--primary);box-shadow:var(--shadow);flex:none}
+.decision-title{font-size:.92rem;font-weight:900;letter-spacing:-.2px}
+.decision-desc{margin-top:3px;font-size:.76rem;color:var(--muted);line-height:1.5}
+.sections-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.sections-grid{grid-template-columns:1fr}}
+.section{background:#F8FAFC;border:1px solid #EEF2F7;border-radius:12px;padding:12px}
+.model-section{background:linear-gradient(145deg,#EFF6FF,#F8FAFC);border-color:#BFDBFE}
+.section-title{font-size:.76rem;font-weight:800;color:var(--muted);margin-bottom:9px;
+display:flex;align-items:center;gap:6px}
+.prob-row{display:flex;gap:7px}
+.prob-cell{flex:1;background:#fff;border-radius:9px;padding:8px 4px;text-align:center;border:1px solid var(--border)}
+.prob-label{font-size:.68rem;color:#64748B;margin-bottom:3px}
+.prob-val{font-size:1.02rem;font-weight:800}
+.sub-info{font-size:.74rem;color:var(--muted);margin-top:7px;line-height:1.7}
+.model-foot{margin-top:8px;color:var(--muted);font-size:.7rem;text-align:center;line-height:1.5}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--border);
+border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.chip b{color:var(--primary)}
+.over-list{display:flex;flex-direction:column;gap:5px}
+.over-row{display:flex;justify-content:space-between;background:#fff;border-radius:8px;
+padding:6px 10px;font-size:.79rem;border:1px solid var(--border)}
+.over-label{color:var(--muted)}.over-val{font-weight:800}
+.sim-grid{display:flex;gap:6px;flex-wrap:wrap}
+.sim-cell{flex:1;min-width:55px;background:#fff;border-radius:9px;padding:8px 4px;text-align:center;border:1px solid var(--border)}
+.sim-label{font-size:.67rem;color:#64748B;margin-bottom:3px}
+.sim-val{font-size:.98rem;font-weight:800}
+.card-foot{margin-top:14px;padding-top:12px;border-top:1px solid #EEF2F7;
+display:flex;justify-content:flex-end}
+.analysis-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;
+color:var(--primary);text-decoration:none;min-height:44px;padding:6px 4px}
+.analysis-link:hover{text-decoration:underline}
+.vip-lock-wrap{position:relative;overflow:hidden;border-radius:12px}
+.sim-blurred{filter:blur(6px);user-select:none;pointer-events:none}
+.vip-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+background:rgba(15,42,92,.55);border-radius:12px}
+.vip-lock-box{text-align:center;color:#fff;padding:10px}
+.lock-title{font-size:.9rem;font-weight:800;margin-bottom:3px}
+.lock-desc{font-size:.73rem;opacity:.9;margin-bottom:10px;line-height:1.5}
+.lock-btn{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;
+padding:9px 18px;font-size:.8rem;font-weight:800;text-decoration:none;min-height:44px}
+/* ── footer ── */
+footer{border-top:1px solid var(--border);padding:34px 0 44px;background:#fff}
+.footer-links{display:flex;justify-content:center;gap:8px 22px;margin-bottom:14px;flex-wrap:wrap}
+.footer-link{text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:600;
+display:inline-flex;align-items:center;min-height:44px}
+.footer-link:hover{color:var(--primary)}
+.footer-note{text-align:center;color:var(--muted);font-size:.78rem;margin:0}
+@media(max-width:560px){.pick-card{padding:15px}.teams{gap:7px}.team{font-size:1rem}
+.card-meta{font-size:.72rem}.decision-desc{font-size:.72rem}.updated{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+html{scroll-behavior:auto}.pick-card:hover,.nav-pill:hover{transform:none}}
+</style>
 </head>
 <body>
 
-<div class="header">
-  <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px;">
-    <a href="index.html" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;">⚽ 축구</a><span style="color:rgba(255,255,255,0.3);">|</span><a href="baseball_picks.html" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;">⚾ 야구</a><span style="color:rgba(255,255,255,0.3);">|</span><a href="basketball_picks.html" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;">🏀 농구</a><span style="color:rgba(255,255,255,0.3);">|</span><span style="color:white;font-size:0.85rem;font-weight:700;">🏒 하키</span>
+<header class="site-header">
+  <div class="container">
+    <div class="header-top">
+      <a class="logo" href="/" aria-label="AI365PICK 홈">
+        <span class="logo-mark">AI</span>
+        <span class="logo-name">AI365<em>PICK</em></span>
+      </a>
+      <span class="updated"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>업데이트 2026-12-07 19:14:18 KST</span>
+    </div>
+    <nav class="nav-scroll" aria-label="주 메뉴">
+      <a class="nav-pill" href="/"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>축구</a><a class="nav-pill" href="/basketball_picks.html"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>농구</a><a class="nav-pill active" href="/hockey_picks.html" aria-current="page"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v11a4 4 0 0 0 4 4h8"/><path d="M6 3h4"/><ellipse cx="17" cy="20" rx="4" ry="1.6"/></svg>하키</a><a class="nav-pill" href="/baseball_picks.html"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M5.6 5.6a12 12 0 0 1 0 12.8M18.4 5.6a12 12 0 0 0 0 12.8"/></svg>야구</a><a class="nav-pill" href="/picks/"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>아카이브</a><a class="nav-pill" href="/results/"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>결과 검증</a><a class="nav-pill" href="/about/"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>소개</a><a class="nav-pill vip" href="/vip.html"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 18h19M3 7l5.5 4L12 4l3.5 7L21 7l-1.8 11H4.8L3 7z"/></svg>VIP</a>
+    </nav>
   </div>
-  <h1>🏒 AI 하키 픽</h1>
-  <div class="sub">2026-12-07 KST 기준 &nbsp;|&nbsp; 총 4경기 (NHL) &nbsp;|&nbsp; 2026-12-07 11:01:45 KST</div>
-</div>
+</header>
 
-<div class="summary"><div class="s-badge">✅ MEDIUM: 2경기</div><div class="s-badge">⏭ PASS: 2경기</div></div>
+<main>
+  <section class="hero container">
+    <h1>하키 분석 픽</h1>
+    <p>2026-12-07 KST 기준 · 총 4경기 (NHL)</p>
+  </section>
+  <div class="container"><div class="kpi-strip"><div class="kpi"><div class="kpi-val amber">2경기</div><div class="kpi-label">오늘 공개 픽</div></div><div class="kpi"><div class="kpi-val ">74.1%</div><div class="kpi-label">공개 픽 누적 적중률 (63/85)</div></div><div class="kpi"><div class="kpi-val amber">82.6%</div><div class="kpi-label">VIP HIGH 적중률 (19/23)</div></div><div class="kpi"><div class="kpi-val ">53/64</div><div class="kpi-label">축구 적중 (전체)</div></div></div></div>
+
+<div class="summary"><div class="s-badge">MEDIUM: 2경기</div><div class="s-badge">PASS: 2경기</div></div>
 
 <div class="notice-wrap">
-  <div class="notice-box">⚠️ 본 자료는 통계 기반 참고 정보이며, 실제 결과를 보장하지 않습니다.</div>
+  <div class="notice-box">본 자료는 통계 기반 참고 정보이며, 실제 결과를 보장하지 않습니다.</div>
 </div>
 <div class="notice-wrap">
-  <div class="notice-box" style="background:#eff6ff;border-color:#bfdbfe;color:#1e40af;">🎯 vitibet 단독 분석입니다 (forebet 미포함). 검증된 최상위 리그(NHL)만 추렸어요. INDEX 기준은 백필 측정값: 하키 |INDEX|≥3.5 (약 67%).</div>
+  <div class="notice-box" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF;">vitibet 단독 분석입니다 (forebet 미포함). 검증된 최상위 리그(NHL)만 추렸어요. INDEX 기준은 백필 측정값: 하키 |INDEX|≥3.5 (약 67%).</div>
 </div>
 
 <div class="cards">
 
-  <div class="pick-card recommended-card" style="--accent:#2563eb;">
+  <article class="pick-card recommended-card" style="--accent:#1E40AF;">
     <div class="card-top">
-      <div class="grade-badge" style="background:#2563eb;">✅ MEDIUM</div>
-      <div class="card-meta">03:00 &nbsp;|&nbsp; NHL</div>
+      <div class="grade-badge" style="background:#1E40AF;">MEDIUM</div>
+      <div class="card-meta">12월 8일 03:00 KST &nbsp;|&nbsp; NHL</div>
     </div>
     <div class="teams">
       <span class="team">New York Islanders</span>
       <span class="vs">vs</span>
       <span class="team away">Colorado Avalanche</span>
     </div>
-    <div class="decision-box pick-box" style="--accent:#2563eb">
-          <div class="decision-icon">📌</div><div><div class="decision-title">AI 추천픽 · Colorado Avalanche</div>
+    <div class="prob-bar" role="img" aria-label="홈승 10%, 무승부 18%, 원정승 72%"><span class="pb-home" style="width:10.0%"></span><span class="pb-draw" style="width:18.0%"></span><span class="pb-away" style="width:72.0%"></span></div><div class="prob-bar-labels"><span>홈 10%</span><span>무 18%</span><span>원정 72%</span></div>
+    <div class="decision-box pick-box" style="--accent:#1E40AF">
+          <div class="decision-icon"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><div class="decision-title">AI 추천픽 · Colorado Avalanche</div>
           <div class="decision-desc">신뢰도 MEDIUM · 최종확률 72% · Vitibet INDEX -4.33, 백필 적중률 약 67% (하키 |INDEX|≥3.5)</div></div></div>
     <div class="sections-grid">
       <div class="section">
-        <div class="section-title">🎯 Vitibet 예측</div>
-        <div class="prob-row">
-          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">10%</div></div>
-          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">18%</div></div>
-          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">72%</div></div>
-        </div>
+        <div class="section-title">Vitibet 예측</div>
+        <div class="prob-row"><div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">10%</div></div><div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">18%</div></div><div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#D97706;">72%</div></div></div>
         <div class="sub-info">INDEX: <b>-4.3</b> &nbsp;|&nbsp; 팁: <b>원정승</b> &nbsp;|&nbsp; 예상스코어: <b>2:4</b> &nbsp;|&nbsp; 예상 총골: <b>6골</b></div>
-        <div class="sub-info">📈 오버5.5 확률 <b>55.4%</b> &nbsp;·&nbsp; 오버6.5 확률 <b>39.4%</b> <span style="color:var(--text-muted);">(예상 총골 기준 계산)</span></div>
+        <div class="chip-row" style="margin-top:8px;"><span class="chip">오버5.5 <b>55.4%</b></span><span class="chip">오버6.5 <b>39.4%</b></span></div>
       </div>
-      <div class="section">
-        <div class="section-title">💰 배당률</div>
-        <div class="prob-row">
-          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-        </div>
-        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
-      </div>
+      
     </div>
-  </div>
+    <div class="card-foot"><a class="analysis-link" href="/picks/2026-12-07/">오늘 분석 아카이브 보기 &rarr;</a></div>
+  </article>
 
-  <div class="pick-card recommended-card" style="--accent:#2563eb;">
+  <article class="pick-card recommended-card" style="--accent:#1E40AF;">
     <div class="card-top">
-      <div class="grade-badge" style="background:#2563eb;">✅ MEDIUM</div>
-      <div class="card-meta">11:00 &nbsp;|&nbsp; NHL</div>
+      <div class="grade-badge" style="background:#1E40AF;">MEDIUM</div>
+      <div class="card-meta">12월 8일 11:00 KST &nbsp;|&nbsp; NHL</div>
     </div>
     <div class="teams">
       <span class="team">Vancouver Canucks</span>
       <span class="vs">vs</span>
       <span class="team away">Washington Capitals</span>
     </div>
-    <div class="decision-box pick-box" style="--accent:#2563eb">
-          <div class="decision-icon">📌</div><div><div class="decision-title">AI 추천픽 · Washington Capitals</div>
+    <div class="prob-bar" role="img" aria-label="홈승 7%, 무승부 16%, 원정승 77%"><span class="pb-home" style="width:7.0%"></span><span class="pb-draw" style="width:16.0%"></span><span class="pb-away" style="width:77.0%"></span></div><div class="prob-bar-labels"><span>홈 7%</span><span>무 16%</span><span>원정 77%</span></div>
+    <div class="decision-box pick-box" style="--accent:#1E40AF">
+          <div class="decision-icon"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><div class="decision-title">AI 추천픽 · Washington Capitals</div>
           <div class="decision-desc">신뢰도 MEDIUM · 최종확률 77% · Vitibet INDEX -5.39, 백필 적중률 약 67% (하키 |INDEX|≥3.5)</div></div></div>
     <div class="sections-grid">
       <div class="section">
-        <div class="section-title">🎯 Vitibet 예측</div>
-        <div class="prob-row">
-          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">7%</div></div>
-          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">16%</div></div>
-          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">77%</div></div>
-        </div>
+        <div class="section-title">Vitibet 예측</div>
+        <div class="prob-row"><div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">7%</div></div><div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">16%</div></div><div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#D97706;">77%</div></div></div>
         <div class="sub-info">INDEX: <b>-5.4</b> &nbsp;|&nbsp; 팁: <b>원정승</b> &nbsp;|&nbsp; 예상스코어: <b>2:5</b> &nbsp;|&nbsp; 예상 총골: <b>7골</b></div>
-        <div class="sub-info">📈 오버5.5 확률 <b>69.9%</b> &nbsp;·&nbsp; 오버6.5 확률 <b>55%</b> <span style="color:var(--text-muted);">(예상 총골 기준 계산)</span></div>
+        <div class="chip-row" style="margin-top:8px;"><span class="chip">오버5.5 <b>69.9%</b></span><span class="chip">오버6.5 <b>55%</b></span></div>
       </div>
-      <div class="section">
-        <div class="section-title">💰 배당률</div>
-        <div class="prob-row">
-          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-        </div>
-        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
-      </div>
+      
     </div>
-  </div>
+    <div class="card-foot"><a class="analysis-link" href="/picks/2026-12-07/">오늘 분석 아카이브 보기 &rarr;</a></div>
+  </article>
 
-  <div class="pick-card pass-card" style="--accent:#64748b;">
+  <article class="pick-card pass-card" style="--accent:#64748b;">
     <div class="card-top">
-      <div class="grade-badge" style="background:#64748b;">⏭ PASS</div>
-      <div class="card-meta">09:00 &nbsp;|&nbsp; NHL</div>
+      <div class="grade-badge" style="background:#64748b;">PASS</div>
+      <div class="card-meta">12월 8일 09:00 KST &nbsp;|&nbsp; NHL</div>
     </div>
     <div class="teams">
       <span class="team">Tampa Bay Lightning</span>
       <span class="vs">vs</span>
       <span class="team away">Columbus Blue Jackets</span>
     </div>
+    <div class="prob-bar" role="img" aria-label="홈승 37%, 무승부 22%, 원정승 41%"><span class="pb-home" style="width:37.0%"></span><span class="pb-draw" style="width:22.0%"></span><span class="pb-away" style="width:41.0%"></span></div><div class="prob-bar-labels"><span>홈 37%</span><span>무 22%</span><span>원정 41%</span></div>
     <div class="decision-box pass-box">
-          <div class="decision-icon">⏭</div><div><div class="decision-title">추천 없음 · PASS</div>
+          <div class="decision-icon"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></div><div><div class="decision-title">추천 없음 · PASS</div>
           <div class="decision-desc">Vitibet INDEX -0.2, 하키 강신호 기준(3.5) 미달 — 추천 없음</div></div></div>
     <div class="sections-grid">
       <div class="section">
-        <div class="section-title">🎯 Vitibet 예측</div>
-        <div class="prob-row">
-          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">37%</div></div>
-          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">22%</div></div>
-          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">41%</div></div>
-        </div>
+        <div class="section-title">Vitibet 예측</div>
+        <div class="prob-row"><div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">37%</div></div><div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">22%</div></div><div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#D97706;">41%</div></div></div>
         <div class="sub-info">INDEX: <b>-0.2</b> &nbsp;|&nbsp; 팁: <b>원정승</b> &nbsp;|&nbsp; 예상스코어: <b>3:3</b> &nbsp;|&nbsp; 예상 총골: <b>6골</b></div>
-        <div class="sub-info">📈 오버5.5 확률 <b>55.4%</b> &nbsp;·&nbsp; 오버6.5 확률 <b>39.4%</b> <span style="color:var(--text-muted);">(예상 총골 기준 계산)</span></div>
+        <div class="chip-row" style="margin-top:8px;"><span class="chip">오버5.5 <b>55.4%</b></span><span class="chip">오버6.5 <b>39.4%</b></span></div>
       </div>
-      <div class="section">
-        <div class="section-title">💰 배당률</div>
-        <div class="prob-row">
-          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-        </div>
-        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
-      </div>
+      
     </div>
-  </div>
+    
+  </article>
 
-  <div class="pick-card pass-card" style="--accent:#64748b;">
+  <article class="pick-card pass-card" style="--accent:#64748b;">
     <div class="card-top">
-      <div class="grade-badge" style="background:#64748b;">⏭ PASS</div>
-      <div class="card-meta">09:00 &nbsp;|&nbsp; NHL</div>
+      <div class="grade-badge" style="background:#64748b;">PASS</div>
+      <div class="card-meta">12월 8일 09:00 KST &nbsp;|&nbsp; NHL</div>
     </div>
     <div class="teams">
       <span class="team">New York Rangers</span>
       <span class="vs">vs</span>
       <span class="team away">New Jersey Devils</span>
     </div>
+    <div class="prob-bar" role="img" aria-label="홈승 23%, 무승부 21%, 원정승 56%"><span class="pb-home" style="width:23.0%"></span><span class="pb-draw" style="width:21.0%"></span><span class="pb-away" style="width:56.0%"></span></div><div class="prob-bar-labels"><span>홈 23%</span><span>무 21%</span><span>원정 56%</span></div>
     <div class="decision-box pass-box">
-          <div class="decision-icon">⏭</div><div><div class="decision-title">추천 없음 · PASS</div>
+          <div class="decision-icon"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></div><div><div class="decision-title">추천 없음 · PASS</div>
           <div class="decision-desc">Vitibet INDEX -1.98, 하키 강신호 기준(3.5) 미달 — 추천 없음</div></div></div>
     <div class="sections-grid">
       <div class="section">
-        <div class="section-title">🎯 Vitibet 예측</div>
-        <div class="prob-row">
-          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">23%</div></div>
-          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">21%</div></div>
-          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#ef4444;">56%</div></div>
-        </div>
+        <div class="section-title">Vitibet 예측</div>
+        <div class="prob-row"><div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#2563eb;">23%</div></div><div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#94a3b8;">21%</div></div><div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#D97706;">56%</div></div></div>
         <div class="sub-info">INDEX: <b>-2.0</b> &nbsp;|&nbsp; 팁: <b>원정승</b> &nbsp;|&nbsp; 예상스코어: <b>3:4</b> &nbsp;|&nbsp; 예상 총골: <b>7골</b></div>
-        <div class="sub-info">📈 오버5.5 확률 <b>69.9%</b> &nbsp;·&nbsp; 오버6.5 확률 <b>55%</b> <span style="color:var(--text-muted);">(예상 총골 기준 계산)</span></div>
+        <div class="chip-row" style="margin-top:8px;"><span class="chip">오버5.5 <b>69.9%</b></span><span class="chip">오버6.5 <b>55%</b></span></div>
       </div>
-      <div class="section">
-        <div class="section-title">💰 배당률</div>
-        <div class="prob-row">
-          <div class="prob-cell"><div class="prob-label">홈승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-          <div class="prob-cell"><div class="prob-label">무승부</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-          <div class="prob-cell"><div class="prob-label">원정승</div><div class="prob-val" style="color:#f59e0b;">-</div></div>
-        </div>
-        <div class="sub-info">vitibet 농구/하키 상세 페이지에는 배당이 없어요.</div>
-      </div>
+      
     </div>
-  </div>
+    
+  </article>
 </div>
 
-<footer>Vitibet 데이터 기반 AI 통계 분석 &nbsp;|&nbsp; 2026-12-07 11:01:45 KST</footer>
-<script>
-(function() {
-    if (localStorage.getItem('isVipUser') !== 'true') return;
-    document.querySelectorAll('.sim-blurred').forEach(el => {
-        el.style.filter = 'none';
-        el.style.userSelect = 'auto';
-        el.style.pointerEvents = 'auto';
-    });
-    document.querySelectorAll('.vip-overlay').forEach(el => el.remove());
-    document.querySelectorAll('.vip-lock-wrap').forEach(el => {
-        el.style.position = 'static';
-        el.style.overflow = 'visible';
-    });
-})();
-const setTheme = t => {
-    document.documentElement.setAttribute('data-theme', t);
-    localStorage.setItem('theme', t);
-    const btn = document.getElementById('theme-toggle');
-    if (btn) btn.innerText = t==='dark'?'🌙':'☀️';
-};
-const themeBtn = document.getElementById('theme-toggle');
-if (themeBtn) themeBtn.onclick = () =>
-    setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
-document.addEventListener('DOMContentLoaded', () =>
-    setTheme(localStorage.getItem('theme')||'light'));
-</script>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-links"><a class="footer-link" href="/about/">서비스 소개</a><a class="footer-link" href="/privacy/">개인정보처리방침</a><a class="footer-link" href="/terms/">이용약관</a><a class="footer-link" href="/responsible/">책임 있는 이용 안내</a><a class="footer-link" href="/contact/">문의</a></div>
+    <p class="footer-note">본 자료는 통계 기반 참고 정보이며, 실제 결과를 보장하지 않습니다. 만 19세 이상 이용 권장.</p>
+    <p class="footer-note">&copy; AI365PICK. All rights reserved.</p>
+  </div>
+</footer>
+
 </body>
 </html>
